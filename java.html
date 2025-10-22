@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+  
+</head>
+<body>
+    <style>
+        form {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid gray;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color:green;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color:green;
+        }
+        span {
+            font-size: 12px;
+        }
+        h2 {
+            width: 28%;
+            padding: 10px;
+            background-color:black;
+            color: white;
+            border: black;
+            border-radius: 2px;
+            cursor: pointer;
+            text-align: center;
+            align-items: center;
+            margin: auto;
+        }
+
+    </style>
+    <h2 id="#he">Registration Form </h2>
+  <form>
+    <label>Full Name:</label>
+    <input type="text" id="fn" placeholder="fname">
+    <span id="sfn"></span>
+    <br><br>
+
+    <label>Email:</label>
+    <input type="text" id="em" placeholder="email">
+    <span id="sem"></span>
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" id="ps" placeholder="password">
+    <span id="sps"></span>
+    <br><br>
+
+    <label>Confirm Password:</label>
+    <input type="password" id="cps" placeholder="conpassword">
+    <span id="scps"></span>
+    <br><br>
+
+    <button type="submit">Register</button>
+  </form>
+
+    <script>
+        let fn=document.querySelector("#fn");
+        fn.addEventListener('change',fname);
+        let em=document.querySelector("#em");
+        em.addEventListener('change',email);
+        let ps=document.querySelector("#ps");
+        ps.addEventListener('change',password);
+        let cps=document.querySelector("#cps");
+        cps.addEventListener('change',conpassword);
+        let button=document.querySelector("button");
+        button.addEventListener('click',signup);
+        function fname() {
+        let f = document.querySelector("#fn").value;
+        const regf = /^[A-Z a-z ]+$/;
+        if (!regf.test(f)) {
+            document.querySelector("#sfn").innerHTML = "Only alphabets allowed.";
+            document.querySelector("#sfn").style.color = 'red';
+            document.querySelector("#fn").style.borderColor = 'red';
+        } else {
+            document.querySelector("#sfn").innerHTML = "";
+            document.querySelector("#fn").style.borderColor = 'green';
+        }
+        }
+
+        function email() {
+        let e = document.querySelector("#em").value;
+        const rege = /^[a-z0-9._]+@[a-z]+\.[a-z]{2,3}$/;
+        if (!rege.test(e)) {
+            document.querySelector("#sem").innerHTML = "Invalid email format.";
+            document.querySelector("#sem").style.color = 'red';
+            document.querySelector("#em").style.borderColor = 'red';
+        } else {
+            document.querySelector("#sem").innerHTML = "";
+            document.querySelector("#em").style.borderColor = 'green';
+        }
+        }
+
+        function password() {
+        let p = document.querySelector("#ps").value;
+        const regp = /^[a-zA-Z0-9!@#$%^&*]{6,16}$/;
+        if (!regp.test(p)) {
+            document.querySelector("#sps").innerHTML = "Password must be 6-16 chars (letters, digits, special chars).";
+            document.querySelector("#sps").style.color = 'red';
+            document.querySelector("#ps").style.borderColor = 'red';
+        } else {
+            document.querySelector("#sps").innerHTML = "";
+            document.querySelector("#ps").style.borderColor = 'green';
+        }
+        }
+
+        function conpassword() {
+        let p = document.querySelector("#ps").value;
+        let cp = document.querySelector("#cps").value;
+        if (p !== cp ) {
+            document.querySelector("#scps").innerHTML = "Passwords do not match.";
+            document.querySelector("#scps").style.color = 'red';
+            document.querySelector("#cps").style.borderColor = 'red';
+        } else {
+            document.querySelector("#scps").innerHTML = "";
+            document.querySelector("#cps").style.borderColor = 'green';
+        }
+        function signup(){
+            let fn=document.getElementById('fn').value
+            let mb=document.getElementById('mb').value
+            let em=document.getElementById('em').value
+            let ps=document.getElementById('ps').value
+            let cps=document.getElementById('cps').value
+            if(regfn.test(fn) && regmb.test(mb) && regem.test(em) && regps.test(ps) && (ps===cps)){
+                alert("registration successful");
+            }
+            else{
+                alert("registration failed");
+
+        }
+        }
+    }
+    </script>
+</body>
+</html>
